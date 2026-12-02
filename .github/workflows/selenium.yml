@@ -1,0 +1,22 @@
+name: Selenium Tests                      
+on:
+  push:                                   # run on every push
+  pull_request:                           # and on every pull request
+  workflow_dispatch:                      # plus a manual "Run workflow" button
+jobs:
+  test:
+    runs-on: ubuntu-latest                
+    steps:
+      - uses: actions/checkout@v4         # 1. download the code
+      - uses: actions/setup-python@v5     # 2. install Python
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: pip install -r requirements.txt          
+      - name: Run Selenium tests
+        run: pytest -v --html=report.html --self-contained-html   
+      - uses: actions/upload-artifact@v4  # 5. save the report
+        if: ${{ !cancelled() }}
+        with:
+          name: selenium-report
+          path: report.html
