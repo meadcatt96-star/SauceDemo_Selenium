@@ -97,7 +97,6 @@ def test_f31_complete_an_order(driver):
     ).click() 
 
     # --- Checkout step 1: your information ---
-    driver.find_element(By.ID, "checkout").click()  
     first_name = WebDriverWait(driver, 10).until(  
         EC.visibility_of_element_located((By.ID, "first-name"))  
     )
